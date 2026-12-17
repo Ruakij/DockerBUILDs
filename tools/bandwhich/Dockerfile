@@ -11,7 +11,7 @@ ARG TARGETVARIANT
 
 
 # ---- Download, one stage per architecture; only the one matching the target is built ----
-FROM --platform=$BUILDPLATFORM debian:stable-slim@sha256:13e0a2e78aa0554ad5ff66e4e260c6dbcdff807eb1f39d43b9fb0288aae88b04 AS download-base
+FROM --platform=$BUILDPLATFORM debian:stable-slim@sha256:a64d9dbf633e2a2503afac76be521dc25d9b5765150b30d31a3914d4ae969cab AS download-base
 RUN mkdir /out
 
 FROM download-base AS download-amd64
@@ -37,7 +37,7 @@ RUN tar -xzf /tmp/bandwhich.tar.gz -C /out bandwhich
 
 
 # ---- Release ----
-FROM debian:stable-slim@sha256:13e0a2e78aa0554ad5ff66e4e260c6dbcdff807eb1f39d43b9fb0288aae88b04 AS release
+FROM debian:stable-slim@sha256:a64d9dbf633e2a2503afac76be521dc25d9b5765150b30d31a3914d4ae969cab AS release
 ARG BANDWHICH_VERSION
 LABEL org.opencontainers.image.title="bandwhich" \
       org.opencontainers.image.description="Terminal bandwidth utilization tool, packaged upstream release binary" \
